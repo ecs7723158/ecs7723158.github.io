@@ -59,7 +59,7 @@
     <article class="card">
       <div class="card-head"><h3>herdr-llm-gateway</h3><span class="tag poc">PoC</span></div>
       <p><b>Problem:</b> route LLM tasks between a local model server and a hosted API without leaking private data or keys.</p>
-      <p><b>Built:</b> policy-driven router (bulk → local vLLM, reasoning → hosted API, <code>private</code> never leaves the box), fallback on 5xx/timeout, JSONL metrics without prompt bodies, MCP server over stdio and Streamable HTTP with bearer auth and Host-header checks.</p>
+      <p><b>Built:</b> policy-driven router (bulk → local vLLM, reasoning → hosted API, <code>private</code> never leaves the local machine), fallback on 5xx/timeout, JSONL metrics without prompt bodies, MCP server over stdio and Streamable HTTP with bearer auth and Host-header checks.</p>
       <p><b>Verified:</b> 41 pytest passed, 24/24 smoke checks — offline against mock backends. Real-backend performance not yet measured.</p>
       <p class="stack">Python · MCP · httpx · vLLM (OpenAI-compatible) · pytest</p>
       <p class="link">local repo — demo on request</p>
