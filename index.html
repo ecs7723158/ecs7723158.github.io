@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Kate — Cloud / SRE / AI Infrastructure</title>
+<meta name="description" content="Oscar Kate — portfolio: Kubernetes autoscaling research, AI infrastructure tooling, SRE and cloud security projects.">
+<meta name="robots" content="noindex"><!-- TODO(Oscar): remove noindex when ready to go public -->
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Oscar Kate</a>
+  <nav>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#thesis">Thesis</a>
+    <a href="#skills">Skills</a><a href="#resume">Resume</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">Portfolio · 作品集</p>
+  <h1>Oscar Kate</h1>
+  <p class="roles">Cloud Engineer · SRE · DevOps · Cloud Security · AI Infrastructure</p>
+  <p class="lead">I build Kubernetes and AI-infrastructure systems that are measurable, policy-guarded and reproducible — and I only claim results I can show evidence for.</p>
+  <p class="lead zh">專注 Kubernetes 自動擴縮、AI 基礎設施與可驗證的工程流程。</p>
+  <div class="cta">
+    <a class="btn" href="#projects">View projects</a>
+    <a class="btn ghost" href="#resume">Resume</a>
+    <a class="btn ghost" href="https://github.com/ecs7723158" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Graduate student at <strong>NYCU</strong> (WinLab) researching workload-aware autoscaling on Kubernetes. Outside the thesis I build local-first AI engineering tooling: LLM routing gateways, agent supervisors with cost guardrails, and self-audit pipelines for my own dev environment.</p>
+  <p>How I work: every claim in a report is tagged PASS / FIXED / FAILED / UNKNOWN / BLOCKED with an evidence file; secrets stay out of git; risky actions go through a human approval gate.</p>
+  <ul class="todo-list">
+    <li class="todo">TODO(Oscar): degree program name and expected graduation date</li>
+    <li class="todo">TODO(Oscar): prior education (school, degree, years)</li>
+    <li class="todo">TODO(Oscar): work / internship history you want public (or delete this line)</li>
+    <li class="todo">TODO(Oscar): location / work authorization / remote preference</li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="muted">Status legend: <span class="tag shipped">shipped</span> <span class="tag progress">in progress</span> <span class="tag poc">PoC</span>. Private repos are marked “private — demo on request”.</p>
+  <div class="grid">
+
+    <article class="card featured">
+      <div class="card-head"><h3>Thesis lab: Kubernetes autoscaling signals</h3><span class="tag progress">in progress</span></div>
+      <p><b>Problem:</b> CPU-based HPA reacts to resource usage, not to user demand; it is unclear when demand signals (queue / in-flight / latency) scale better.</p>
+      <p><b>Built:</b> kind/k3d experiment clusters with Prometheus, prometheus-adapter, HPA and KEDA; experiment tracker and README with per-experiment evidence links; smoke tests clearly separated from thesis results.</p>
+      <p class="stack">Kubernetes · HPA · KEDA · Prometheus · k6 · Python</p>
+      <p class="link">thesis-k8s-hpa — private, demo on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>herdr-llm-gateway</h3><span class="tag poc">PoC</span></div>
+      <p><b>Problem:</b> route LLM tasks between a local model server and a hosted API without leaking private data or keys.</p>
+      <p><b>Built:</b> policy-driven router (bulk → local vLLM, reasoning → hosted API, <code>private</code> never leaves the box), fallback on 5xx/timeout, JSONL metrics without prompt bodies, MCP server over stdio and Streamable HTTP with bearer auth and Host-header checks.</p>
+      <p><b>Verified:</b> 41 pytest passed, 24/24 smoke checks — offline against mock backends. Real-backend performance not yet measured.</p>
+      <p class="stack">Python · MCP · httpx · vLLM (OpenAI-compatible) · pytest</p>
+      <p class="link">local repo — demo on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>ai-eng-os (<code>ai-dev</code>)</h3><span class="tag shipped">shipped v0</span></div>
+      <p><b>Problem:</b> supervise coding agents without silently spending on paid APIs or trusting an LLM to grade itself.</p>
+      <p><b>Built:</b> goal → policy → role dispatch → bounded wait on a local subscription CLI → <b>pytest</b> as the validation gate → repair capped at 2 cycles. Subscription-only cost policy plus a <code>NO_PAID_API</code> kill switch.</p>
+      <p><b>Verified:</b> independent verification gate PASS; 37 tests passed; live run recorded <code>paid_api_called=false</code>.</p>
+      <p class="stack">Python · CLI · pytest · YAML policy</p>
+      <p class="link">private — demo on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>fleet-memory-kit</h3><span class="tag shipped">shipped</span></div>
+      <p><b>Problem:</b> agents forget context between sessions; cloud memory is opaque.</p>
+      <p><b>Built:</b> local-first markdown memory store with a CLI, eval hooks and a demo harness; CI on GitHub Actions.</p>
+      <p class="stack">Python · Markdown · GitHub Actions</p>
+      <p class="link"><a href="https://github.com/ecs7723158/fleet-memory-kit" rel="noopener">github.com/ecs7723158/fleet-memory-kit</a></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>GrokBot control plane</h3><span class="tag poc">PoC</span></div>
+      <p><b>Problem:</b> many AI CLIs and agents on one laptop, no single view of what is installed and healthy.</p>
+      <p><b>Built:</b> local control plane that discovers CLIs, runs an adapter smoke test with no model calls, scores repos from files on disk, and renders an offline dashboard (no server, no CDN).</p>
+      <p class="stack">Python · static HTML dashboard · code-only graph extraction</p>
+      <p class="link">private — demo on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>Engineering-OS self-audit</h3><span class="tag progress">in progress</span></div>
+      <p><b>Problem:</b> an AI-assisted dev environment drifts; “it works” claims are rarely backed by evidence.</p>
+      <p><b>Built:</b> a 60-item audit checklist (VM, agents, MCP servers, skills, secrets, clusters) where each item gets PASS / FIXED / FAILED / BLOCKED / UNKNOWN plus an evidence file; secret-pattern scan on every run; human approval gate for risky fixes.</p>
+      <p class="stack">Bash · Markdown evidence · MCP · secret scanning</p>
+      <p class="link">internal — write-up on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>K8s MCP read-only guardrail (EXP-001)</h3><span class="tag shipped">verified</span></div>
+      <p><b>Problem:</b> letting an AI agent query a cluster must not let it change the cluster.</p>
+      <p><b>Built:</b> two-layer defense on a kind cluster — Kubernetes MCP server in <code>read_only</code> mode plus a viewer-only RBAC service account. Independent verification PASS.</p>
+      <p class="stack">Kubernetes · RBAC · MCP · kind</p>
+      <p class="link">lab — demo on request</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>tw-market-radar</h3><span class="tag shipped">shipped MVP</span></div>
+      <p><b>Problem:</b> turn noisy public news feeds into a structured, testable daily digest.</p>
+      <p><b>Built:</b> RSS ingest → keyword scoring against a demo watchlist → observation scorecard with explicit invalidation rules → 8-section markdown digest. Tests run on fixtures when the network fails.</p>
+      <p class="disclaimer">Research and education only — not investment advice; it never emits buy/sell signals.</p>
+      <p class="stack">Python · feedparser · httpx · pytest · GitHub Actions</p>
+      <p class="link"><a href="https://github.com/ecs7723158/tw-market-radar" rel="noopener">github.com/ecs7723158/tw-market-radar</a></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>insightbull (fork contributions)</h3><span class="tag progress">in progress</span></div>
+      <p><b>Problem:</b> an open-source sentiment dashboard returned 404/500 errors and needed paid keys for news.</p>
+      <p><b>Built (my commits on the fork):</b> keyless RSS collectors with offline tests, dashboard 404/500 fixes, dev-server port fix, added unit tests.</p>
+      <p class="stack">Python · TypeScript · Vite · pytest</p>
+      <p class="link"><a href="https://github.com/ecs7723158/insightbull" rel="noopener">github.com/ecs7723158/insightbull</a> (fork)</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head"><h3>CPENT Quest</h3><span class="tag progress">in progress</span></div>
+      <p><b>Problem:</b> penetration-testing exam prep is dry and hard to track.</p>
+      <p><b>Built:</b> a browser-based 8-bit RPG that maps exam domains (recon, Active Directory, pivoting, OT/SCADA, binary exploitation, privilege escalation) to levels, with Web-Audio sound effects and progress tracking. Authorized-lab content only.</p>
+      <p class="stack">HTML · CSS · JavaScript · Web Audio</p>
+      <p class="link"><a href="https://github.com/ecs7723158/cpent-mario-quest" rel="noopener">github.com/ecs7723158/cpent-mario-quest</a></p>
+    </article>
+
+  </div>
+</section>
+
+<section id="thesis">
+  <h2>Thesis <span class="tag progress">experiment design stage</span></h2>
+  <p><b>Topic:</b> Workload-aware autoscaling on Kubernetes — NYCU WinLab.</p>
+  <p><b>Question:</b> when does a demand-oriented signal scale a service better than a resource-oriented one, measured by latency / SLO compliance, cost and stability?</p>
+  <div class="pipeline">
+    <span>Workload demand</span><i>→</i><span>Signal</span><i>→</i><span>Scaling decision</span><i>→</i><span>Capacity reaction</span><i>→</i><span>Latency · SLO · Cost · Stability</span>
+  </div>
+  <table>
+    <thead><tr><th>Arm</th><th>Signal</th><th>Type</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Baseline</td><td>CPU utilization (HPA)</td><td>resource-oriented</td><td>spec draft</td></tr>
+      <tr><td>KEDA A</td><td>queue length / in-flight requests</td><td>demand-oriented</td><td>planned</td></tr>
+      <tr><td>KEDA B</td><td>p95 latency</td><td>SLO-oriented</td><td>planned</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Done so far: lab clusters, Prometheus + prometheus-adapter custom-metrics API verified, smoke tests for rate-based HPA (smoke only, not thesis results). <b>No measured thesis results are published yet</b>; numbers will appear here only after full runs with evidence.</p>
+  <p class="todo">TODO(Oscar): expected defense date (optional)</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h4>Cloud &amp; Kubernetes</h4><p>Kubernetes, HPA, KEDA, kind / k3d, Helm, RBAC, Docker</p></div>
+    <div><h4>Observability &amp; SRE</h4><p>Prometheus, prometheus-adapter, Grafana, k6 load testing, SLO thinking, evidence-based incident notes</p></div>
+    <div><h4>AI Infrastructure</h4><p>MCP servers, LLM routing, vLLM (OpenAI-compatible API), agent supervision, cost guardrails</p></div>
+    <div><h4>Security</h4><p>Least-privilege RBAC, secret scanning, bearer-auth services, offensive-security study (CPENT prep)</p></div>
+    <div><h4>Languages &amp; Tools</h4><p>Python, Bash, JavaScript, Git, GitHub Actions, pytest</p></div>
+  </div>
+  <p class="todo">TODO(Oscar): cloud providers you have hands-on with (AWS / GCP / Azure) — keep only true ones</p>
+  <p class="todo">TODO(Oscar): certifications obtained (name + year) — none listed until you confirm</p>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <p><a class="btn" href="assets/resume-placeholder.pdf" download>Download resume (PDF)</a></p>
+  <p class="todo">TODO(Oscar): replace <code>assets/resume-placeholder.pdf</code> with your real resume PDF (remove student ID / phone if you prefer)</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:oscarlabs@mail.grokbot.com">oscarlabs@mail.grokbot.com</a><br>
+  GitHub: <a href="https://github.com/ecs7723158" rel="noopener">github.com/ecs7723158</a></p>
+  <p class="todo">TODO(Oscar): LinkedIn URL (optional)</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 Oscar Kate · Static site, no trackers. Market-related projects are research/education only, not investment advice.</p>
+</footer>
+</body>
+</html>
