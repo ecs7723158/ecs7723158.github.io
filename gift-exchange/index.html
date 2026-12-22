@@ -41,7 +41,7 @@
   <div class="room-top"><div><span id="modePill" class="pill"></span><h2 id="roomTitle" style="margin-top:8px;overflow-wrap:anywhere"></h2><p class="muted" id="roomRules" style="white-space:pre-wrap"></p></div><div><div class="hint">房間代碼</div><div id="roomCode" class="room-code"></div></div></div>
   <div class="row"><button class="btn" id="copyLink">複製邀請連結</button><button class="btn secondary" id="refreshRoom">重新整理</button></div>
   <div id="roomNotice" class="notice" aria-live="polite"></div>
-  <div id="hostBox" class="host-box" hidden><h3>主辦人控制台</h3><p class="hint">至少 3 人完成報到、且所有名單成員都已設定 PIN 才能開始。開始後不能重抽。</p><div class="row" style="margin-top:12px"><button id="startDraw" class="btn">開始抽籤</button><button id="deleteRoom" class="btn danger">關閉並刪除房間</button></div></div>
+  <div id="hostBox" class="host-box" hidden><h3>主辦人控制台</h3><p class="hint">至少 3 人完成報到、且所有名單成員都已設定 PIN 才能開始。開始後不能重抽。主辦權限保存在目前的瀏覽器，請勿清除網站資料。</p><div class="row" style="margin-top:12px"><button id="startDraw" class="btn">開始抽籤</button><button id="deleteRoom" class="btn danger">關閉並刪除房間</button></div></div>
   <div id="roomErr" class="error hidden" role="alert"></div>
   </section>
   <section class="panel room-panel"><h2 id="peopleTitle">參加者</h2><p class="desc" id="peopleDesc">點選自己的名稱。</p><div class="progress"><span id="progressBar"></span></div><p class="hint" id="progressText"></p><div class="room-grid" id="people"></div><button class="btn block" style="margin-top:16px" id="newPerson" hidden>新增我的暱稱與題目</button></section>
@@ -80,7 +80,7 @@ function render(){
 }
 function openRoom(r,updateURL=true){room=r;render();if(updateURL)history.replaceState({},'',urlFor(r.code));clearInterval(poll);poll=setInterval(()=>refresh(true),6000)}
 async function refresh(silent=false){if(!room||loading)return;const code=room.code;try{let r=await request('/api/rooms/'+code);if(room?.code===code){room=r.room;render();if(!silent)err('roomErr')}}catch(e){if(!silent)err('roomErr',e.message)}}
-$('joinForm').onsubmit=async ev=>{ev.preventDefault();const btn=ev.submitter;busy(btn,true);err('joinErr');try{let code=$('joinCode').value.trim().toUpperCase();const r=await request('/api/rooms/'+code);openRoom(r.room)}catch(e){err('joinErr',e.message)}finally{busy(btn,false)}};
+$('joinForm').onsubmit=async ev=>{ev.preventDefault();const btn=ev.submitter||$('joinForm').querySelector('button');busy(btn,true);err('joinErr');try{let code=$('joinCode').value.trim().toUpperCase();const r=await request('/api/rooms/'+code);openRoom(r.room)}catch(e){err('joinErr',e.message)}finally{busy(btn,false)}};
 $('createForm').onsubmit=async ev=>{ev.preventDefault();let btn=ev.submitter;busy(btn,true);err('createErr');try{const r=await request('/api/rooms',{title:$('title').value,mode:document.querySelector('[name=mode]:checked').value,names:$('names').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean),rules:$('rules').value});saveHost(r.room.code,r.hostToken);openRoom(r.room)}catch(e){err('createErr',e.message)}finally{busy(btn,false)}};
 $('homeBtn').onclick=()=>{clearInterval(poll);room=null;$('room').hidden=true;$('home').hidden=false;$('homeBtn').hidden=true;$('heroTitle').textContent='把驚喜留到見面的那天。';$('heroSub').textContent='建立房間、邀請朋友，讓每個人私下抽出自己的交換禮物任務。';history.replaceState({},'',location.pathname)};
 $('copyLink').onclick=async()=>{if(!room)return;const link=urlFor(room.code);try{await navigator.clipboard.writeText(link);$('roomNotice').textContent='邀請連結已複製。可直接貼到群組。'}catch{prompt('請複製邀請連結',link)}};
@@ -93,6 +93,6 @@ function openPerson(p){
 }
 $('newPerson').onclick=()=>openPerson(null);$('dialogClose').onclick=()=>{$('dialog').close();$('personPin').value=''};$('resultClose').onclick=()=>{$('resultText').textContent='';$('dialog').close()};$('dialog').addEventListener('close',()=>{$('personPin').value='';$('resultText').textContent=''});
 $('personForm').onsubmit=async ev=>{ev.preventDefault();const btn=ev.submitter;busy(btn,true);err('personErr');try{const r=await request('/api/rooms/'+room.code+'/'+action,{id:selected?.id,name:$('personName').value,topic:$('personTopic').value,pin:$('personPin').value});room=r.room;render();$('personPin').value='';if(action==='join'){$('dialog').close();$('roomNotice').textContent='報到完成，請保管 PIN，等待主辦人開始。'}else{$('dialogBody').hidden=true;$('resultBox').hidden=false;$('resultLabel').textContent=room.mode==='blind'?'你的匿名禮物題目':'你要準備禮物給';$('resultText').textContent=r.result;}}catch(e){err('personErr',e.message)}finally{busy(btn,false)}};
-const initial=new URL(location.href).searchParams.get('room');if(initial){$('joinCode').value=initial.toUpperCase();$('joinForm').requestSubmit()}
+const initial=new URL(location.href).searchParams.get('room');if(initial){$('joinCode').value=initial.toUpperCase();$('joinForm').requestSubmit($('joinForm').querySelector('button'))}
 </script>
 </body></html>
